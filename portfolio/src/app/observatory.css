@@ -274,3 +274,7 @@ body { background: var(--night); color: var(--ink); }
 }
 .theme-moon,[data-theme="light"] .theme-sun {display:none;}
 [data-theme="light"] .theme-moon {display:block;}
+
+@media (max-width:600px) and (pointer:coarse) {
+  .scout-viewport {touch-action:none;}
+}

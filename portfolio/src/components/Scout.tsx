@@ -19,9 +19,12 @@ function Scout() {
     const button = canvas?.closest("button");
     if (!canvas || !ctx || !button) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const phoneTouch = matchMedia("(max-width: 600px) and (pointer: coarse)");
     const offsets = new Float32Array(cells.length * 2);
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
+    let touchStart: { id: number; x: number; y: number } | null = null;
+    let dragged = false;
     function render() {
       if (!canvas || !ctx) return;
       frame = 0;
@@ -50,7 +53,27 @@ function Scout() {
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(render); }
     function reset() { pointer = null; if (motion.matches) offsets.fill(0); schedule(); }
+    function start(event: PointerEvent) {
+      if (!event.isPrimary) return;
+      dragged = false;
+      if (event.pointerType !== "touch" || !phoneTouch.matches) return;
+      touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      move(event);
+    }
+    function end(event: PointerEvent) {
+      if (touchStart?.id !== event.pointerId) return;
+      touchStart = null;
+      reset();
+    }
+    function suppressDragClick(event: MouseEvent) {
+      if (dragged && event.detail > 0) event.stopPropagation();
+      dragged = false;
+    }
     function move(event: PointerEvent) {
+      if (!event.isPrimary) return;
+      if (touchStart?.id === event.pointerId && Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y) > 8) {
+        dragged = true;
+      }
       if (!canvas || motion.matches) return;
       const rect = canvas.getBoundingClientRect();
       pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
@@ -66,14 +89,22 @@ function Scout() {
     observer.observe(canvas);
     button.addEventListener("pointermove", move);
     button.addEventListener("pointerleave", reset);
-    button.addEventListener("pointercancel", reset);
+    button.addEventListener("pointerdown", start);
+    button.addEventListener("pointerup", end);
+    button.addEventListener("lostpointercapture", end);
+    button.addEventListener("pointercancel", end);
+    button.addEventListener("click", suppressDragClick, true);
     motion.addEventListener("change", reset);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       button.removeEventListener("pointermove", move);
       button.removeEventListener("pointerleave", reset);
-      button.removeEventListener("pointercancel", reset);
+      button.removeEventListener("pointerdown", start);
+      button.removeEventListener("pointerup", end);
+      button.removeEventListener("lostpointercapture", end);
+      button.removeEventListener("pointercancel", end);
+      button.removeEventListener("click", suppressDragClick, true);
       motion.removeEventListener("change", reset);
     };
   }, []);
