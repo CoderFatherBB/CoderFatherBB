@@ -184,7 +184,7 @@ body { background: var(--night); color: var(--ink); }
 @media(prefers-reduced-motion:reduce){.scout-glyphs i {transition:none;}}
 .ascii-portrait {display:block; width:min(84%,315px); aspect-ratio:886/1040; height:auto;}
 .scout-button:has(.ascii-portrait) {padding:16px 0 43px;}
-[data-building="true"] .ascii-portrait {animation:scan-glyphs 2s steps(36,end) both;}
+[data-building="true"] .ascii-portrait {animation:scan-glyphs 2.5s steps(36,end) both;}
 .timeline-org,.school-list article {display:flex; align-items:center; gap:16px;}
 .organization-logo {width:72px; height:56px; flex:0 0 auto; display:grid; place-items:center; padding:6px; background:white; border:1px solid #bdd7ef; border-radius:9px;}
 .organization-logo img {width:100%; height:100%; min-height:0; object-fit:contain;}
@@ -203,3 +203,74 @@ body { background: var(--night); color: var(--ink); }
   .field-brand {gap:6px; font-size:14px;}
   .header-contact {padding-inline:9px;}
 }
+
+.about-copy .experience-count { font: 500 .9rem/1.6 var(--mono); color:var(--muted); }
+.experience-count strong { color:var(--ice); }
+.game-world .game-zone-building,.game-world .game-portal-core { background:none; border:0; box-shadow:none; }
+.game-world .game-zone-beacon,.game-world .game-player-shadow { display:none; }
+.game-world .game-zone-building { min-height:0; gap:2px; }
+.game-world .station-art { font: bold 14px/1 monospace; color:#ffcd88; text-shadow:1px 2px #0a1622; }
+.game-world .game-fragment-zone:nth-of-type(2n) .station-art { color:#a4d9ff; }
+.game-world .game-fragment-zone:nth-of-type(3n) .station-art { color:#d8b5ff; }
+.game-world .hud-label { background:#101d29; padding:2px 5px; color:#e2ebef; }
+.robot-sprite { display:grid; justify-items:center; font:bold 13px/1 monospace; color:#ffc777; white-space:pre; text-shadow:1px 1px #071527,-1px -1px #071527; }
+.robot-sprite b { color:#bbf6ff; }
+.robot-legs { font-style:normal; }
+.robot-legs::after { content:"| |"; }
+@keyframes robot-stride { 0%,100% { content:"/ |"; } 50% { content:"| \\"; } }
+@media(prefers-reduced-motion:no-preference) { .is-moving .robot-legs::after { animation:robot-stride .32s steps(1) infinite; } }
+@media(prefers-reduced-motion:reduce) { .game-player.is-moving .game-player-body { animation:none; } }
+
+:root { --coral:#ffac92; --mint:#8cdbb2; --lavender:#ccb3ff; }
+:root[data-theme="light"] {
+  color-scheme:light;
+  --night:#f7f8fc; --surface:#fff; --ink:#18283b; --muted:#495d70; --rule:#bac9d6;
+  --sky:#245a8c; --ice:#285d91; --aqua:#157066;
+  --coral:#ac4938; --mint:#257456; --lavender:#794da4;
+}
+.header-actions { display:flex; gap:8px; align-items:center; }
+.theme-toggle { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; border:1px solid var(--rule); color:var(--ink); cursor:pointer; }
+.theme-toggle:focus-visible { outline:2px solid var(--ice); outline-offset:2px; }
+.hero-copy h1 span,.field-footer h2 span {color:var(--coral);}
+.hero-statement em,.research-count strong {color:var(--mint);}
+#education h2 span,.school-list strong {color:var(--lavender);}
+.life-timeline > li::before {background:var(--coral);}
+.scout-viewport {display:grid; justify-items:stretch;}
+.scout-viewport .scout-button {padding:14px 0 6px;}
+.scout-viewport .scout-speech {position:relative; inset:auto; margin:6px auto 14px;}
+.scout-viewport .scout-terrain {mask-image:linear-gradient(to right,black,transparent max(0px,calc(50% - 165px)),transparent min(100%,calc(50% + 165px)),black);}
+.game-world .game-fragment-zone:not(.is-discovered) .game-zone-beacon,
+.game-world .game-portal.is-unlocked .game-zone-beacon {
+  display:block; inset:18% 17%; border:1px solid #95f4d590; box-shadow:0 0 16px #65dbbb65,inset 0 0 12px #63d3b336;
+  animation:fragment-beacon 2.5s ease-in-out infinite alternate;
+}
+@keyframes fragment-beacon { to {opacity:.55; transform:scale(.93);} }
+.game-player::before {
+  content:""; position:absolute; inset:-7px; border-radius:48%;
+  background:radial-gradient(ellipse,#071726d9 28%,#15293dbd 50%,transparent 70%);
+  border-inline:2px dotted #afeef0a6; transform:rotate(-12deg); pointer-events:none;
+}
+@keyframes scout-ripple { to {transform:rotate(12deg) scale(1.09,.94);} }
+@media(prefers-reduced-motion:no-preference) {
+  .game-player::before { animation:scout-ripple 1.8s ease-in-out infinite alternate; }
+  .game-player.is-moving::before {animation-duration:.27s; backdrop-filter:blur(1px);}
+}
+@media(prefers-reduced-motion:reduce) { .game-world .game-zone .game-zone-beacon {animation:none;} }
+[data-theme="light"] .field-site {background:radial-gradient(ellipse at 85% 4%,#e0ecf5,transparent 28%),var(--night);}
+[data-theme="light"] :is(.field-header,.scout-console,.chat-bg) {background:#ffffffed; border-color:var(--rule);}
+[data-theme="light"] :is(.index-entry,.game-topbar,.chat-header,.chat-footer,.field-footer) {background:var(--surface); color:var(--ink);}
+[data-theme="light"] .research-band {background:#e9f4ef;}
+[data-theme="light"] .scout-speech {background:#162a40; color:#b2e7ff;}
+[data-theme="light"] .scout-terrain {--sky:#91c7ff; --ice:#bbdeff;}
+[data-theme="light"] :is(.game-stage,.game-world) {background:#0a1929;}
+[data-theme="light"] .game-portal-core {color:#c5eeff;}
+.game-window .explore-mode-label {color:var(--coral);}
+.game-window .explore-complete-label {color:var(--mint);}
+.game-window .discovery-log-label {color:var(--lavender);}
+[data-theme="light"] .chat-bg :is(.chat-user,.chat-user .chat-prose,.chat-bot-icon) {background:#e7eff8; color:var(--ink);}
+@media(max-width:820px) {
+  .field-header {flex-wrap:wrap;}
+  .field-header nav {order:3;width:100%;justify-content:space-between;}
+}
+.theme-moon,[data-theme="light"] .theme-sun {display:none;}
+[data-theme="light"] .theme-moon {display:block;}

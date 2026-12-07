@@ -5,6 +5,7 @@ type Experience = {
   domain: string;
   logoId: string;
   date: string;
+  end?: string;
   start: string;
   type: string;
   description: string;
@@ -39,6 +40,7 @@ export const experiences: Experience[] = [
     domain: "mitwpu.edu.in",
     logoId: "mitwpu",
     start: "2025-04",
+    end: "2025-12",
     date: "Apr 2025 - Dec 2025",
     type: "Freelance | Hybrid",
     description: "Worked on advanced AI/ML systems and real-world applied research projects focused on automation, intelligent analytics, and deep learning applications.",
@@ -57,6 +59,7 @@ export const experiences: Experience[] = [
     domain: "provilac.com",
     logoId: "provilac",
     start: "2024-11",
+    end: "2025-08",
     date: "Nov 2024 - Aug 2025",
     type: "Full-time | On-site",
     description: "Worked on multiple AI and Machine Learning projects aimed at improving operational intelligence, delivery validation, and logistics optimization.",
@@ -75,6 +78,7 @@ export const experiences: Experience[] = [
     domain: "drdo.gov.in",
     logoId: "drdo",
     start: "2024-07",
+    end: "2024-12",
     date: "Jul 2024 - Dec 2024",
     type: "Internship | Hybrid",
     description: "Worked on AI and Machine Learning-based audio intelligence systems focused on perception, localization, and signal understanding applications.",
@@ -93,6 +97,7 @@ export const experiences: Experience[] = [
     domain: "vupune.ac.in",
     logoId: "vu",
     start: "2023-07",
+    end: "2024-01",
     date: "Jul 2023 - Jan 2024",
     type: "Internship | Hybrid",
     description: "Worked on AI and ML research initiatives focused on solving real-world problems using intelligent systems.",

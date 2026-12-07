@@ -16,8 +16,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import Scout from "./Scout";
-import Terrain from "./Terrain";
+import AsciiWorld, { mapWidth, mapHeight, project } from "./AsciiWorld";
 import { GameChapterView } from "./GameChapterView";
 import { discoveryZones, type Point } from "./portfolioGameData";
 
@@ -112,14 +111,13 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
   const openChapter = discoveryZones.find((zone) => zone.id === openChapterId) ?? null;
 
   const camera = useMemo(() => {
-    const targetX = stageSize.width / 2 - (player.x + PLAYER_SIZE / 2);
-    const targetY = stageSize.height / 2 - (player.y + PLAYER_SIZE / 2);
-
+    const center = project(playerCenter);
     return {
-      x: clamp(targetX, Math.min(0, stageSize.width - WORLD_WIDTH), 0),
-      y: clamp(targetY, Math.min(0, stageSize.height - WORLD_HEIGHT), 0),
+      x: clamp(stageSize.width / 2 - center.x, Math.min(0, stageSize.width - mapWidth), 0),
+      y: clamp(stageSize.height / 2 - center.y, Math.min(0, stageSize.height - mapHeight), 0),
     };
-  }, [player, stageSize]);
+  }, [playerCenter, stageSize]);
+  const feet = project(playerCenter);
 
   useEffect(() => {
     if (!isOpen || !stageRef.current) return;
@@ -388,18 +386,11 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
               <div ref={stageRef} className="game-stage" aria-label="Explore Bhavin's AI Lab with arrow keys or WASD">
                 <motion.div
                   className="game-world"
-                  style={{ width: WORLD_WIDTH, height: WORLD_HEIGHT }}
+                  style={{ width: mapWidth, height: mapHeight }}
                   animate={{ x: camera.x, y: camera.y }}
                   transition={{ type: "spring", damping: 32, stiffness: 260, mass: 0.55 }}
                 >
-                  <Terrain />
-                  <div className="game-grid-floor" />
-                  <div className="game-path game-path-horizontal" />
-                  <div className="game-path game-path-vertical" />
-                  <div className="game-room-outline room-one" />
-                  <div className="game-room-outline room-two" />
-                  <div className="game-room-outline room-three" />
-
+                  <AsciiWorld />
                   {discoveryZones.map((zone) => {
                     const isDiscovered = discoveredIds.includes(zone.id);
                     const isActive = activeZone?.id === zone.id;
@@ -409,7 +400,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                         type="button"
                         key={zone.id}
                         className={`game-zone game-fragment-zone ${isDiscovered ? "is-discovered" : ""} ${isActive ? "is-active" : ""}`}
-                        style={{ left: zone.position.x, top: zone.position.y }}
+                        style={{ left: project(zone.position).x, top: project(zone.position).y }}
                         onClick={() => handleZoneClick(zone.id, zone.mapLabel, isDiscovered)}
                         aria-label={`${zone.mapLabel} fragment. ${isDiscovered ? "Unlocked. Open chapter." : "Walk here to collect."}`}
                       >
@@ -426,11 +417,11 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
                   <div
                     className={`game-zone game-portal ${portalUnlocked ? "is-unlocked" : ""} ${isNearPortal ? "is-active" : ""}`}
-                    style={{ left: portalPosition.x, top: portalPosition.y }}
+                    style={{ left: project(portalPosition).x, top: project(portalPosition).y }}
                   >
                     <div className="game-zone-beacon" />
                     <button type="button" disabled={!portalUnlocked || isComplete} aria-label="Walk to exit portal" onClick={() => { destination.current = portalPosition; setIsMoving(true); }} className="game-portal-core">
-                      {portalUnlocked ? <Sparkles size={24} /> : <LockKeyhole size={22} />}
+                      {portalUnlocked ? "{ * }" : "[ # ]"}
                     </button>
                     <span className="hud-label">EXIT</span>
                     {isNearPortal && (
@@ -442,11 +433,11 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
                   <div
                     className={`game-player facing-${facing} ${isMoving ? "is-moving" : ""}`}
-                    style={{ transform: `translate3d(${player.x}px, ${player.y}px, 0)` }}
+                    style={{ transform: `translate3d(${feet.x - 21}px, ${feet.y - 42}px, 0)` }}
                     aria-label="Player"
                   >
                     <span className="game-player-shadow" />
-                    <span className="game-player-body" aria-hidden="true"><Scout /></span>
+                    <span className="game-player-body" aria-hidden="true"><span className="robot-sprite"><b>{facing === "up" ? "[:::]" : facing === "left" ? "[oo ]" : facing === "right" ? "[ oo]" : "[o o]"}</b><span>{"{=|=}"}</span><i className="robot-legs" /></span></span>
                     <span className="game-player-sensor" />
                   </div>
                 </motion.div>
@@ -529,7 +520,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div className="game-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                       <motion.div className="game-intro-card" initial={{ y: 16 }} animate={{ y: 0 }}>
                         <div className="game-intro-icon"><Gamepad2 size={28} /></div>
-                        <p className="hud-label mt-5 text-blue-300">Exploration mode</p>
+                        <p className="hud-label mt-5 explore-mode-label">Exploration mode</p>
                         <h2 id="game-title" className="mt-3 text-3xl font-semibold text-white md:text-5xl">Enter Bhavin&apos;s AI Lab</h2>
                         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-slate-300 md:text-base">
                           Guide Scout to five stations to uncover my career, research, projects, and tools. Select a station to walk there, or use the movement controls.
@@ -551,7 +542,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div className="game-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                       <motion.div className="game-intro-card" initial={{ scale: 0.97 }} animate={{ scale: 1 }}>
                         <div className="game-intro-icon"><Sparkles size={28} /></div>
-                        <p className="hud-label mt-5 text-blue-300">Exploration complete</p>
+                        <p className="hud-label mt-5 explore-complete-label">Exploration complete</p>
                         <h2 className="mt-3 text-3xl font-semibold text-white md:text-5xl">You mapped the whole lab.</h2>
                         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-slate-300 md:text-base">
                           You found Bhavin&apos;s career, research, projects, technical stack, and the person connecting all of it.
@@ -572,7 +563,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
               <aside className="game-discovery-panel" aria-live="polite">
                 <div className="flex items-center justify-between">
-                  <p className="hud-label text-blue-300">Discovery log</p>
+                  <p className="hud-label discovery-log-label">Discovery log</p>
                   <span className="font-mono text-[10px] text-slate-500">{Math.round(progress)}%</span>
                 </div>
 

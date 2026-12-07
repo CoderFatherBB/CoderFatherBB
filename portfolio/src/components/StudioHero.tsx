@@ -24,7 +24,7 @@ export default function StudioHero() {
   useEffect(() => {
     if (!building) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setTimeout(() => setBuilding(false), reduced.matches ? 0 : 3500);
+    const timer = window.setTimeout(() => setBuilding(false), reduced.matches ? 0 : 4800);
     const skip = (event: KeyboardEvent) => { if (event.key === "Escape") setBuilding(false); };
     window.addEventListener("keydown", skip);
     return () => { clearTimeout(timer); window.removeEventListener("keydown", skip); };
@@ -56,7 +56,7 @@ export default function StudioHero() {
           <Builder name="Draw" />
           <button type="button" className="scout-button" aria-label="Greet Bhavin’s ASCII companion"
             onClick={() => setGreeting((value) => (value + 1) % expressions.length)}>
-            <Scout interactive />
+            <Scout />
           </button>
           <span className="scout-speech" aria-live="polite">{expressions[greeting]}</span>
         </div>

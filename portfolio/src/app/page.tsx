@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
 import SwarmLayer from "@/components/SwarmLayer";
+import ThemeToggle from "@/components/ThemeToggle";
+import ExperienceCount from "@/components/ExperienceCount";
 import ProjectIndex from "@/components/ProjectIndex";
 import StudioHero from "@/components/StudioHero";
 import { education, experiences, publications } from "@/lib/portfolio";
@@ -31,7 +33,7 @@ export default function Home() {
           <a href="#research">Research</a>
           <a href="#projects">Projects</a>
         </nav>
-        <a className="header-contact" href={email}>Get in touch <ArrowUpRight size={15} aria-hidden /></a>
+        <div className="header-actions"><ThemeToggle /><a className="header-contact" href={linkedin}>Get in touch <ArrowUpRight size={15} aria-hidden /></a></div>
       </header>
 
       <main id="main">
@@ -41,8 +43,9 @@ export default function Home() {
           <div className="section-heading"><SwarmLayer tool="Type" /><h2>About me<span>.</span></h2></div>
           <div className="about-copy">
             <SwarmLayer tool="Compose" />
-            <p>I’m an applied AI engineer at Persistent Systems. I build tools that let people ask a question in plain language and explore the data behind the answer.</p>
-            <p>Before working on conversational analytics, I used computer vision to check deliveries at Provilac and studied how to locate sounds at DRDO.</p>
+            <p>I’m Bhavin. I like learning how things work, whether I’m studying a chess position or teaching a machine to recognize a sound.</p>
+            <p>Research has given me an excuse to look closely at unexpected things, from marks that river water leaves on rocks to signs of disease on coconut leaves. Away from the datasets, I like to play chess. There’s usually another move worth considering.</p>
+            <ExperienceCount />
           </div>
         </section>
 

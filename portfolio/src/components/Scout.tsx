@@ -3,15 +3,15 @@
 import { memo, useEffect, useRef } from "react";
 import { portrait } from "@/lib/portrait";
 
+import { portraitColors } from "@/lib/portraitColors";
+
+const palette = ["#8197ae", "#a3a8bd", "#c48674", "#eaa186", "#ffbd99", "#ffdbba", "#cf7089", "#929ad5", "#a9cadc"];
 const ramp = ".:;-~=+*ioxO0#%@";
 const cells = portrait.flatMap((row, y) => Array.from(row, (glyph, x) => ({
   x, y, glyph, tone: ramp.indexOf(glyph),
 })).filter((cell) => cell.tone >= 0));
 const columns = Math.max(...portrait.map((row) => row.length));
-const miniature = portrait.slice(2, 47).filter((_, y) => y % 2 === 0)
-  .map((row) => Array.from(row.padEnd(columns)).filter((_, x) => x % 2 === 0).join("")).join("\n");
-
-function Scout({ interactive = false }: { interactive?: boolean }) {
+function Scout() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -20,10 +20,6 @@ function Scout({ interactive = false }: { interactive?: boolean }) {
     if (!canvas || !ctx || !button) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const offsets = new Float32Array(cells.length * 2);
-    const colors = Array.from(ramp, (_, i) => {
-      const t = i / (ramp.length - 1);
-      return `rgb(${48 + Math.round(181*t)},${87 + Math.round(158*t)},${122 + Math.round(133*t)})`;
-    });
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     function render() {
@@ -33,11 +29,11 @@ function Scout({ interactive = false }: { interactive?: boolean }) {
       const cellW = width / columns, cellH = height / portrait.length;
       const radius = width * .13;
       ctx.clearRect(0, 0, width, height);
-      ctx.font = `600 ${cellH}px monospace`;
+      ctx.font = `500 ${Math.min(cellH * .88, cellW * 1.52)}px monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       let settling = false;
-      cells.forEach(({ x, y, glyph, tone }, i) => {
+      cells.forEach(({ x, y, glyph }, i) => {
         const cx = (x + .5) * cellW, cy = (y + .5) * cellH;
         const dx = pointer ? cx - pointer.x : 0, dy = pointer ? cy - pointer.y : 0;
         const distance = Math.hypot(dx, dy);
@@ -47,8 +43,8 @@ function Scout({ interactive = false }: { interactive?: boolean }) {
         offsets[ox] += (targetX - offsets[ox]) * .24;
         offsets[oy] += (targetY - offsets[oy]) * .24;
         if (Math.abs(targetX - offsets[ox]) + Math.abs(targetY - offsets[oy]) > .12) settling = true;
-        ctx.fillStyle = colors[tone];
-        ctx.fillText(glyph, cx + offsets[ox], cy + offsets[oy]);
+        ctx.fillStyle = palette[Number(portraitColors[y][x])];
+        ctx.fillText(glyph, cx + offsets[ox], cy + offsets[oy], cellW * .94);
       });
       if (settling) schedule();
     }
@@ -80,9 +76,7 @@ function Scout({ interactive = false }: { interactive?: boolean }) {
       button.removeEventListener("pointercancel", reset);
       motion.removeEventListener("change", reset);
     };
-  }, [interactive]);
-  return interactive
-    ? <canvas ref={canvasRef} className="ascii-portrait" role="img" aria-label="Bhavin’s portrait rendered in blue ASCII characters" />
-    : <pre className="scout-glyphs" aria-hidden="true">{miniature}</pre>;
+  }, []);
+  return <canvas ref={canvasRef} className="ascii-portrait" role="img" aria-label="Interactive color ASCII portrait of Bhavin" />;
 }
 export default memo(Scout);

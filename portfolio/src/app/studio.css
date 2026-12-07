@@ -2,15 +2,15 @@
 .hero-name { width: fit-content; }
 .build-target { position: relative; }
 .builder { display: none; }
-[data-building="true"] .builder { display: flex; position: absolute; z-index: 4; top: 4%; left: 0; color: #285462; pointer-events: none; align-items: start; animation: cursor-build 3.4s both; }
+[data-building="true"] .builder { display: flex; position: absolute; z-index: 4; top: 4%; left: 0; color: #285462; pointer-events: none; align-items: start; animation: cursor-build 4.1s both; }
 .builder b { margin: 12px 0 0 -3px; background: currentColor; background: #d4f1fb; border: 1px solid #457f92; color: #203a43; padding: 2px 6px; border-radius: 2px; font: 600 10px var(--mono); }
 .hero-name .builder { color: #487ecf; }
 .hero-name .builder b { background: #deeafd; border-color: #99b4dd; color: #2e4d7b; }
-[data-building="true"] .hero-name h1 { animation: typeset 1.55s steps(12,end) both; }
-[data-building="true"] .hero-actions .builder { animation-delay: .55s; }
-[data-building="true"] .hero-actions > :is(a,button) { animation: wire-link .8s .8s both; }
+[data-building="true"] .hero-name h1 { animation: typeset 1.9s steps(12,end) both; }
+[data-building="true"] .hero-actions .builder { animation-delay: .65s; }
+[data-building="true"] .hero-actions > :is(a,button) { animation: wire-link 1s 1s both; }
 [data-building="true"] .scout-glyphs { animation: scan-glyphs 2.05s .18s steps(23,end) both; }
-[data-building="true"] .scout-viewport::after { position: absolute; inset: 10px; content: ""; border: 1px solid #5290ed; pointer-events: none; animation: wire-frame 2.8s both; }
+[data-building="true"] .scout-viewport::after { position: absolute; inset: 10px; content: ""; border: 1px solid #5290ed; pointer-events: none; animation: wire-frame 3.5s both; }
 @keyframes typeset { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes scan-glyphs { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes wire-link { from { opacity: .1; transform: translateY(7px); } to { opacity: 1; transform: none; } }

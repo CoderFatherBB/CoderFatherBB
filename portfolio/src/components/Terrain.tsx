@@ -46,7 +46,9 @@ export default function Terrain() {
     }
     const observer = new ResizeObserver(paint);
     observer.observe(canvas);
-    return () => observer.disconnect();
+    const themeObserver = new MutationObserver(paint);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => { observer.disconnect(); themeObserver.disconnect(); };
   }, []);
   return <canvas className="scout-terrain" ref={ref} aria-hidden="true" />;
 }

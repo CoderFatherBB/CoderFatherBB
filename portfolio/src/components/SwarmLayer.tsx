@@ -22,7 +22,7 @@ export default function SwarmLayer({ tool = "Compose" }: { tool?: string }) {
     function draw(now: number) {
       if (!host || motion.matches || document.hidden) { finish(); return; }
       const distance = Math.max(0, entryTop - host.getBoundingClientRect().top);
-      const progress = Math.min(1, (now - startedAt) / 1250 + distance / Math.max(280, window.innerHeight * .65));
+      const progress = Math.min(1, (now - startedAt) / 1650 + distance / Math.max(360, window.innerHeight * .85));
       host.style.setProperty("--built", (progress * 100).toFixed(1) + "%");
       host.style.setProperty("--cursor-y", (12 + Math.sin(progress * Math.PI) * 58).toFixed(1) + "%");
       if (progress < 1) frame = requestAnimationFrame(draw);
