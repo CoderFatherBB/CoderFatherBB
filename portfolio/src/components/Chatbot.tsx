@@ -24,7 +24,6 @@ export default function Chatbot() {
     }
   ]);
   const [isLoading, setIsLoading] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
   const [dimensions, setDimensions] = useState({ w: 380, h: 600 });
   const resizingRef = useRef(false);
   
@@ -57,14 +56,6 @@ export default function Chatbot() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, []);
-
-  // Show tooltip after 2 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowTooltip(true);
-    }, 2000);
-    return () => clearTimeout(timer);
   }, []);
 
   // Auto-scroll to bottom when new messages arrive
@@ -160,41 +151,12 @@ export default function Chatbot() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            onClick={() => {
-              setIsOpen(true);
-              setShowTooltip(false);
-            }}
-            className="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-colors z-50 group"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open portfolio assistant"
+            className="chat-trigger fixed bottom-4 right-4 w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/20 transition-colors z-50 group"
           >
             <MessageCircle size={24} className="group-hover:scale-110 transition-transform" />
           </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Welcome Tooltip */}
-      <AnimatePresence>
-        {!isOpen && showTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed bottom-24 right-6 bg-blue-600 text-white text-sm px-4 py-2 rounded-2xl rounded-br-sm shadow-xl z-50 flex items-center gap-2 cursor-pointer"
-            onClick={() => {
-              setIsOpen(true);
-              setShowTooltip(false);
-            }}
-          >
-            <span>👋 Chat with me to know more about Bhavin!</span>
-            <button 
-              onClick={(e) => { 
-                e.stopPropagation(); 
-                setShowTooltip(false); 
-              }} 
-              className="p-1 hover:bg-white/20 rounded-full transition-colors"
-            >
-              <X size={14} />
-            </button>
-          </motion.div>
         )}
       </AnimatePresence>
 
@@ -207,7 +169,7 @@ export default function Chatbot() {
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             style={{ width: dimensions.w, height: dimensions.h }}
-            className="chat-bg fixed bottom-6 right-6 flex flex-col bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden"
+            className="chat-bg fixed bottom-4 right-4 flex flex-col bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden"
           >
             {/* Custom Resize Handle (Top Left) */}
             <div 
@@ -238,6 +200,7 @@ export default function Chatbot() {
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
+                aria-label="Close portfolio assistant"
                 className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
               >
                 <X size={18} />
