@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import SwarmLayer from "./SwarmLayer";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, LockKeyhole, Map, Sparkles } from "lucide-react";
 import type { DiscoveryZone } from "./portfolioGameData";
@@ -85,6 +86,7 @@ export function GameChapterView({
             <span>{zone.symbol}</span>
             <small>{zone.mapLabel}</small>
           </div>
+          <SwarmLayer tool="Type" />
         </div>
 
         <div className="game-chapter-stats" aria-label={`${zone.label} highlights`}>
@@ -107,6 +109,7 @@ export function GameChapterView({
               <div className="game-chapter-entry-grid">
                 {section.entries.map((entry) => (
                   <article key={`${section.title}-${entry.title}`} className="game-chapter-entry">
+                    <SwarmLayer tool="Archive" />
                     <div className="game-chapter-entry-heading">
                       <Check size={16} />
                       <div>

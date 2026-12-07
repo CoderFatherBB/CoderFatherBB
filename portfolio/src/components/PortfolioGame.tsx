@@ -16,6 +16,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import AsciiWorld, { mapWidth, mapHeight, project } from "./AsciiWorld";
 import { GameChapterView } from "./GameChapterView";
 import { discoveryZones, type Point } from "./portfolioGameData";
 
@@ -29,6 +30,14 @@ type Direction = "up" | "down" | "left" | "right";
 type ZoneFeedback = {
   id: string;
   label: string;
+};
+
+const stationArt: Record<string, string> = {
+  origin:  "   .-*-.   \n  /:::::\\  \n [__o_o__] \n ==|___|== ",
+  career:  "    /|     \n   /#|__   \n  |##|::|  \n _|##|::|_ ",
+  research:"    _*_    \n  .(   ).  \n /___|___\\ \n | [] [] | ",
+  projects:"  _[::]_   \n | >_   |  \n |______|  \n ==/__/=== ",
+  systems: "    /\\     \n   <()>    \n  /_||_\\   \n ==[__]==  ",
 };
 
 const WORLD_WIDTH = 1280;
@@ -81,6 +90,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
   const [stageSize, setStageSize] = useState({ width: 840, height: 560 });
   const stageRef = useRef<HTMLDivElement>(null);
   const pressedDirectionsRef = useRef<Set<Direction>>(new Set());
+  const destination = useRef<Point | null>(null);
   const playerRef = useRef<Point>(START_POSITION);
   const discoveredIdsRef = useRef<string[]>([]);
   const zoneFeedbackTimeoutRef = useRef<number | null>(null);
@@ -101,14 +111,13 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
   const openChapter = discoveryZones.find((zone) => zone.id === openChapterId) ?? null;
 
   const camera = useMemo(() => {
-    const targetX = stageSize.width / 2 - (player.x + PLAYER_SIZE / 2);
-    const targetY = stageSize.height / 2 - (player.y + PLAYER_SIZE / 2);
-
+    const center = project(playerCenter);
     return {
-      x: clamp(targetX, Math.min(0, stageSize.width - WORLD_WIDTH), 0),
-      y: clamp(targetY, Math.min(0, stageSize.height - WORLD_HEIGHT), 0),
+      x: clamp(stageSize.width / 2 - center.x, Math.min(0, stageSize.width - mapWidth), 0),
+      y: clamp(stageSize.height / 2 - center.y, Math.min(0, stageSize.height - mapHeight), 0),
     };
-  }, [player, stageSize]);
+  }, [playerCenter, stageSize]);
+  const feet = project(playerCenter);
 
   useEffect(() => {
     if (!isOpen || !stageRef.current) return;
@@ -178,6 +187,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
       const direction = movementKeys[event.key];
       if (direction && hasStarted && !isComplete && !openChapterId) {
         event.preventDefault();
+        destination.current = null;
         pressedDirections.add(direction);
         setFacing(direction);
         setIsMoving(true);
@@ -200,7 +210,21 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
     const movePlayer = (time: number) => {
       const elapsedSeconds = Math.min((time - previousTime) / 1000, 0.04);
       previousTime = time;
-      if (hasStarted && !isComplete && !openChapterId && pressedDirections.size > 0) {
+      const target = destination.current;
+      if (target && hasStarted && !isComplete && !openChapterId) {
+        const dx = target.x - playerRef.current.x - PLAYER_SIZE / 2;
+        const dy = target.y - playerRef.current.y - PLAYER_SIZE / 2;
+        const distance = Math.hypot(dx, dy);
+        const step = Math.min(distance, 470 * elapsedSeconds);
+        if (distance <= 2) {
+          destination.current = null;
+          setIsMoving(false);
+          setZoneFeedback(null);
+        } else {
+          setFacing(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down"));
+          updatePlayerPosition(dx / distance * step, dy / distance * step);
+        }
+      } else if (hasStarted && !isComplete && !openChapterId && pressedDirections.size > 0) {
         let horizontal = 0;
         let vertical = 0;
 
@@ -234,6 +258,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
     animationFrame = window.requestAnimationFrame(movePlayer);
 
     return () => {
+      destination.current = null;
       document.body.style.overflow = previousOverflow;
       document.body.classList.remove("game-active");
       window.removeEventListener("keydown", handleKeyDown);
@@ -246,6 +271,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
   const setDirectionPressed = (direction: Direction, isPressed: boolean) => {
     if (isPressed) {
+      destination.current = null;
       pressedDirectionsRef.current.add(direction);
       setFacing(direction);
       setIsMoving(true);
@@ -293,6 +319,11 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
       window.clearTimeout(zoneFeedbackTimeoutRef.current);
     }
 
+    const zone = discoveryZones.find((item) => item.id === zoneId);
+    if (!zone || !hasStarted || isComplete) return;
+    destination.current = zone.position;
+    pressedDirectionsRef.current.clear();
+    setIsMoving(true);
     setZoneFeedback({ id: zoneId, label: mapLabel });
     zoneFeedbackTimeoutRef.current = window.setTimeout(() => {
       setZoneFeedback(null);
@@ -351,21 +382,15 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
             </div>
 
             <div className="game-content-stack">
-            <div className="game-layout" aria-hidden={openChapter ? true : undefined}>
+            <div className="game-layout" inert={openChapter ? true : undefined} aria-hidden={openChapter ? true : undefined}>
               <div ref={stageRef} className="game-stage" aria-label="Explore Bhavin's AI Lab with arrow keys or WASD">
                 <motion.div
                   className="game-world"
-                  style={{ width: WORLD_WIDTH, height: WORLD_HEIGHT }}
+                  style={{ width: mapWidth, height: mapHeight }}
                   animate={{ x: camera.x, y: camera.y }}
                   transition={{ type: "spring", damping: 32, stiffness: 260, mass: 0.55 }}
                 >
-                  <div className="game-grid-floor" />
-                  <div className="game-path game-path-horizontal" />
-                  <div className="game-path game-path-vertical" />
-                  <div className="game-room-outline room-one" />
-                  <div className="game-room-outline room-two" />
-                  <div className="game-room-outline room-three" />
-
+                  <AsciiWorld />
                   {discoveryZones.map((zone) => {
                     const isDiscovered = discoveredIds.includes(zone.id);
                     const isActive = activeZone?.id === zone.id;
@@ -375,13 +400,14 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                         type="button"
                         key={zone.id}
                         className={`game-zone game-fragment-zone ${isDiscovered ? "is-discovered" : ""} ${isActive ? "is-active" : ""}`}
-                        style={{ left: zone.position.x, top: zone.position.y }}
+                        style={{ left: project(zone.position).x, top: project(zone.position).y }}
                         onClick={() => handleZoneClick(zone.id, zone.mapLabel, isDiscovered)}
-                        aria-label={`${zone.mapLabel} fragment. ${isDiscovered ? "Unlocked. Open chapter." : "Locked. Move closer to unlock."}`}
+                        aria-label={`${zone.mapLabel} fragment. ${isDiscovered ? "Unlocked. Open chapter." : "Walk here to collect."}`}
                       >
                         <div className="game-zone-beacon" />
                         <div className="game-zone-building">
-                          <span className="game-zone-symbol">{isDiscovered ? <Check size={19} /> : zone.symbol}</span>
+                          <pre className="station-art" aria-hidden="true">{stationArt[zone.id]}</pre>
+                          {isDiscovered && <Check className="station-check" size={13} aria-hidden />}
                           <span className="hud-label">{zone.mapLabel}</span>
                         </div>
                         {isActive && <span className="game-zone-prompt">Fragment collected</span>}
@@ -391,12 +417,12 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
                   <div
                     className={`game-zone game-portal ${portalUnlocked ? "is-unlocked" : ""} ${isNearPortal ? "is-active" : ""}`}
-                    style={{ left: portalPosition.x, top: portalPosition.y }}
+                    style={{ left: project(portalPosition).x, top: project(portalPosition).y }}
                   >
                     <div className="game-zone-beacon" />
-                    <div className="game-portal-core">
-                      {portalUnlocked ? <Sparkles size={24} /> : <LockKeyhole size={22} />}
-                    </div>
+                    <button type="button" disabled={!portalUnlocked || isComplete} aria-label="Walk to exit portal" onClick={() => { destination.current = portalPosition; setIsMoving(true); }} className="game-portal-core">
+                      {portalUnlocked ? "{ * }" : "[ # ]"}
+                    </button>
                     <span className="hud-label">EXIT</span>
                     {isNearPortal && (
                       <span className="game-zone-prompt">
@@ -407,11 +433,11 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
                   <div
                     className={`game-player facing-${facing} ${isMoving ? "is-moving" : ""}`}
-                    style={{ transform: `translate3d(${player.x}px, ${player.y}px, 0)` }}
+                    style={{ transform: `translate3d(${feet.x - 21}px, ${feet.y - 42}px, 0)` }}
                     aria-label="Player"
                   >
                     <span className="game-player-shadow" />
-                    <span className="game-player-body">BB</span>
+                    <span className="game-player-body" aria-hidden="true"><span className="robot-sprite"><b>{facing === "up" ? "[:::]" : facing === "left" ? "[oo ]" : facing === "right" ? "[ oo]" : "[o o]"}</b><span>{"{=|=}"}</span><i className="robot-legs" /></span></span>
                     <span className="game-player-sensor" />
                   </div>
                 </motion.div>
@@ -439,7 +465,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                     >
                       <LockKeyhole size={16} />
-                      <span><strong>{zoneFeedback.label}</strong> is too far away. Move closer to unlock it.</span>
+                      <span>Scout is walking to <strong>{zoneFeedback.label}</strong>.</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -494,10 +520,10 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div className="game-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                       <motion.div className="game-intro-card" initial={{ y: 16 }} animate={{ y: 0 }}>
                         <div className="game-intro-icon"><Gamepad2 size={28} /></div>
-                        <p className="hud-label mt-5 text-blue-300">Exploration mode</p>
+                        <p className="hud-label mt-5 explore-mode-label">Exploration mode</p>
                         <h2 id="game-title" className="mt-3 text-3xl font-semibold text-white md:text-5xl">Enter Bhavin&apos;s AI Lab</h2>
                         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-slate-300 md:text-base">
-                          Move through the lab, approach five glowing locations, and collect the story fragments hidden inside. No quiz—just explore.
+                          Guide Scout to five stations to uncover my career, research, projects, and tools. Select a station to walk there, or use the movement controls.
                         </p>
                         <div className="mt-6 flex flex-wrap justify-center gap-3 text-xs text-slate-400">
                           <span className="game-instruction-chip">WASD / arrows to move</span>
@@ -516,7 +542,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div className="game-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                       <motion.div className="game-intro-card" initial={{ scale: 0.97 }} animate={{ scale: 1 }}>
                         <div className="game-intro-icon"><Sparkles size={28} /></div>
-                        <p className="hud-label mt-5 text-blue-300">Exploration complete</p>
+                        <p className="hud-label mt-5 explore-complete-label">Exploration complete</p>
                         <h2 className="mt-3 text-3xl font-semibold text-white md:text-5xl">You mapped the whole lab.</h2>
                         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-slate-300 md:text-base">
                           You found Bhavin&apos;s career, research, projects, technical stack, and the person connecting all of it.
@@ -537,7 +563,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
 
               <aside className="game-discovery-panel" aria-live="polite">
                 <div className="flex items-center justify-between">
-                  <p className="hud-label text-blue-300">Discovery log</p>
+                  <p className="hud-label discovery-log-label">Discovery log</p>
                   <span className="font-mono text-[10px] text-slate-500">{Math.round(progress)}%</span>
                 </div>
 
@@ -563,7 +589,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="game-log-empty">
                       <Map size={25} className="text-blue-300" />
                       <h3 className="mt-5 text-lg font-semibold text-white">Nothing in range</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-500">Move toward a pulsing blue location to recover a profile fragment.</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">Move toward a glowing station to recover a profile fragment.</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -572,10 +598,10 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                   {discoveryZones.map((zone) => {
                     const isDiscovered = discoveredIds.includes(zone.id);
                     return (
-                      <div key={zone.id} className={isDiscovered ? "is-discovered" : ""}>
+                      <button type="button" key={zone.id} disabled={!hasStarted} onClick={() => handleZoneClick(zone.id, zone.mapLabel, isDiscovered)} className={isDiscovered ? "is-discovered" : ""}>
                         <span>{isDiscovered ? <Check size={12} /> : "·"}</span>
                         <span>{zone.mapLabel}</span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>

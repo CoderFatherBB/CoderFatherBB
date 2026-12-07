@@ -24,7 +24,6 @@ export default function Chatbot() {
     }
   ]);
   const [isLoading, setIsLoading] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
   const [dimensions, setDimensions] = useState({ w: 380, h: 600 });
   const resizingRef = useRef(false);
   
@@ -57,14 +56,6 @@ export default function Chatbot() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, []);
-
-  // Show tooltip after 2 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowTooltip(true);
-    }, 2000);
-    return () => clearTimeout(timer);
   }, []);
 
   // Auto-scroll to bottom when new messages arrive
@@ -160,41 +151,12 @@ export default function Chatbot() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            onClick={() => {
-              setIsOpen(true);
-              setShowTooltip(false);
-            }}
-            className="chat-trigger fixed bottom-6 right-6 w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-colors z-50 group"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open portfolio assistant"
+            className="chat-trigger fixed bottom-4 right-4 w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/20 transition-colors z-50 group"
           >
             <MessageCircle size={24} className="group-hover:scale-110 transition-transform" />
           </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Welcome Tooltip */}
-      <AnimatePresence>
-        {!isOpen && showTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="chat-tooltip fixed bottom-24 right-6 bg-blue-600 text-white text-sm px-4 py-2 rounded-2xl rounded-br-sm shadow-xl z-50 flex items-center gap-2 cursor-pointer"
-            onClick={() => {
-              setIsOpen(true);
-              setShowTooltip(false);
-            }}
-          >
-            <span>👋 Chat with me to know more about Bhavin!</span>
-            <button 
-              onClick={(e) => { 
-                e.stopPropagation(); 
-                setShowTooltip(false); 
-              }} 
-              className="p-1 hover:bg-white/20 rounded-full transition-colors"
-            >
-              <X size={14} />
-            </button>
-          </motion.div>
         )}
       </AnimatePresence>
 
@@ -207,7 +169,7 @@ export default function Chatbot() {
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             style={{ width: dimensions.w, height: dimensions.h }}
-            className="chat-bg fixed bottom-6 right-6 flex flex-col bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden"
+            className="chat-bg fixed bottom-4 right-4 flex flex-col bg-[#0f1629] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden"
           >
             {/* Custom Resize Handle (Top Left) */}
             <div 
@@ -231,13 +193,14 @@ export default function Chatbot() {
                 <div>
                   <h3 className="chat-title text-sm font-semibold text-white">Bhavin&apos;s Assistant</h3>
                   <p className="text-xs text-slate-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 inline-block animate-pulse"></span>
-                    Online
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                    Portfolio assistant
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
+                aria-label="Close portfolio assistant"
                 className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
               >
                 <X size={18} />
@@ -256,7 +219,7 @@ export default function Chatbot() {
                   >
                     <div className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center mt-1 ${
                       m.role === 'user' 
-                        ? 'bg-blue-600 text-white' 
+                        ? 'chat-user text-white'
                         : 'chat-bot-icon bg-slate-800 border border-white/10 text-blue-400'
                     }`}>
                       {m.role === 'user' ? <User size={14} /> : <Bot size={14} />}
@@ -264,7 +227,7 @@ export default function Chatbot() {
                     
                     <div className={`rounded-2xl px-4 py-3 text-sm overflow-x-auto max-w-[85%] ${
                       m.role === 'user' 
-                        ? 'bg-blue-600 text-white rounded-tr-sm' 
+                        ? 'chat-user text-white rounded-tr-sm'
                         : 'chat-bot-bubble bg-slate-800/80 border border-white/10 text-slate-200 rounded-tl-sm shadow-inner'
                     }`}>
                       <div className={`chat-prose prose prose-sm max-w-none 
@@ -314,11 +277,13 @@ export default function Chatbot() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  aria-label="Message Bhavin’s assistant"
                   placeholder="Ask about my projects..."
                   className="chat-input flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
                   disabled={isLoading}
                 />
                 <button
+                  aria-label="Send message"
                   type="submit"
                   disabled={isLoading || !input.trim()}
                   className="chat-send-btn w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 transition-colors"
