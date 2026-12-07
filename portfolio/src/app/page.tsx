@@ -1,9 +1,8 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
-import QueryLab from "@/components/QueryLab";
-import { education, experiences, projects, publications } from "@/lib/portfolio";
+import { ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
+import ProjectIndex from "@/components/ProjectIndex";
+import StudioHero from "@/components/StudioHero";
+import { education, experiences, publications } from "@/lib/portfolio";
 
-const featured = [projects[1], projects[2], projects[5]];
-const projectTopics = ["Computer vision · Logistics", "NLP · Offline inference", "Computer vision · Edge ML"];
 const github = "https://github.com/CoderFatherBB";
 const linkedin = "https://www.linkedin.com/in/bhavin-baldota-103553234/";
 const email = "mailto:bhavinbaldota15@gmail.com";
@@ -26,19 +25,7 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <div className="field-hero field-wrap">
-          <div className="hero-copy">
-            <p className="field-label hero-label"><span /> Applied AI / Engineering</p>
-            <h1>Bhavin<br />Baldota<span>.</span></h1>
-            <p className="hero-statement">I build AI systems people can <em>actually use.</em></p>
-            <p className="hero-description">Lead Software Engineer at <strong>Persistent Systems</strong>, working on multi-agent systems, conversational analytics, and applied ML.</p>
-            <div className="hero-actions">
-              <a className="field-primary" href="#work">Explore my work <ArrowDown size={16} aria-hidden /></a>
-              <a className="field-text-link" href={github}>GitHub <ArrowUpRight size={15} aria-hidden /></a>
-            </div>
-          </div>
-          <QueryLab />
-        </div>
+        <StudioHero />
 
         <div className="field-index field-wrap" aria-label="Areas of work">
           <span className="field-label">Areas of work</span>
@@ -57,7 +44,7 @@ export default function Home() {
               <p className="field-label">Persistent Systems / Enterprise GenAI</p>
               <h3>From a question<br />to a chart.</h3>
               <p>How do you give business teams access to useful answers when the data they need lives in a database? I helped build a conversational analytics workflow that turns a plain-language question into SQL and visualizes the result.</p>
-              <a className="field-text-link" href="#lab">Try the sample workflow <ArrowUpRight size={16} aria-hidden /></a>
+              <a className="field-text-link" href="#experience">Read my experience <ArrowUpRight size={16} aria-hidden /></a>
             </div>
             <div className="case-architecture">
               <p className="field-label">Workflow / My contributions</p>
@@ -69,32 +56,7 @@ export default function Home() {
             </div>
           </article>
 
-          <div id="projects" className="project-grid">
-            {featured.map((project, index) => (
-              <article className="project-card" key={project.repo}>
-                <div className={`project-figure project-figure-${index}`} aria-hidden="true">
-                  {index === 0 && <><i /><i /><i /><b>GPS</b></>}
-                  {index === 1 && <><i /><i /><i /><b>Aa</b></>}
-                  {index === 2 && <><i /><i /><i /><b>CV</b></>}
-                </div>
-                <div className="project-copy">
-                  <p className="field-label">{projectTopics[index]}</p>
-                  <h3><a href={project.repo}>{project.name} <ArrowUpRight size={18} aria-hidden /></a></h3>
-                  <p>{project.description}</p>
-                  <small>{project.tech.join(" / ")}</small>
-                </div>
-              </article>
-            ))}
-          </div>
-          <details className="project-archive">
-            <summary>More projects</summary>
-            {projects.filter((project) => !featured.includes(project)).map((project) => (
-              <article key={project.repo}>
-                <h3><a href={project.repo}>{project.name} <ArrowUpRight size={15} aria-hidden /></a></h3>
-                <p>{project.description}</p>
-              </article>
-            ))}
-          </details>
+          <ProjectIndex />
         </section>
 
         <section id="research" className="research-band">
@@ -112,7 +74,7 @@ export default function Home() {
                 <div>
                   <p className="field-label">{publication.publisher} / {publication.date}</p>
                   <h3>{publication.title}</h3>
-                  <p>{publication.description}</p>
+                  <details className="paper-abstract"><summary>Dataset notes</summary><p>{publication.description}</p></details>
                 </div>
                 <a className="field-text-link" href={publication.link}>Read paper <ArrowUpRight size={16} aria-hidden /></a>
               </article>

@@ -194,7 +194,7 @@ export default function Chatbot() {
                   <h3 className="chat-title text-sm font-semibold text-white">Bhavin&apos;s Assistant</h3>
                   <p className="text-xs text-slate-400 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                    Online
+                    Portfolio assistant
                   </p>
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function Chatbot() {
                   >
                     <div className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center mt-1 ${
                       m.role === 'user' 
-                        ? 'bg-blue-600 text-white' 
+                        ? 'chat-user text-white'
                         : 'chat-bot-icon bg-slate-800 border border-white/10 text-blue-400'
                     }`}>
                       {m.role === 'user' ? <User size={14} /> : <Bot size={14} />}
@@ -227,7 +227,7 @@ export default function Chatbot() {
                     
                     <div className={`rounded-2xl px-4 py-3 text-sm overflow-x-auto max-w-[85%] ${
                       m.role === 'user' 
-                        ? 'bg-blue-600 text-white rounded-tr-sm' 
+                        ? 'chat-user text-white rounded-tr-sm'
                         : 'chat-bot-bubble bg-slate-800/80 border border-white/10 text-slate-200 rounded-tl-sm shadow-inner'
                     }`}>
                       <div className={`chat-prose prose prose-sm max-w-none 
@@ -277,11 +277,13 @@ export default function Chatbot() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  aria-label="Message Bhavin’s assistant"
                   placeholder="Ask about my projects..."
                   className="chat-input flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
                   disabled={isLoading}
                 />
                 <button
+                  aria-label="Send message"
                   type="submit"
                   disabled={isLoading || !input.trim()}
                   className="chat-send-btn w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 transition-colors"

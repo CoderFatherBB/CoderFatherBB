@@ -47,56 +47,6 @@ body { background: var(--paper); color: var(--ink); font-family: Arial, Helvetic
 .field-index a span { color: var(--ink); font: 600 14px Arial, sans-serif; }
 .field-index a:hover span { color: var(--violet); }
 
-.query-lab { min-width: 0; border-radius: 10px; background: var(--panel); color: #f5f0ff; overflow: hidden; box-shadow: 0 24px 56px -33px #2e1a62a6; }
-.lab-top { display: flex; align-items: center; justify-content: space-between; min-height: 51px; gap: 10px; padding: 0 20px; border-bottom: 1px solid #373348; }
-.lab-top div { display: flex; align-items: center; gap: 9px; }
-.lab-top h2 { font-weight: 700; font-size: 14px; }
-.lab-lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px #def7a165; }
-.lab-top > span, .lab-coordinate, .lab-axis, .lab-progress, .lab-result-top, .lab-bars > p, .lab-code > p { font: 500 10px/1.4 var(--mono); letter-spacing: .06em; color: #bbb0cf; }
-.lab-display { margin: 14px 14px 0; min-width: 0; height: clamp(230px, 22vw, 328px); position: relative; background: #151320; border: 1px solid #3f3853; overflow: hidden; }
-.signal-stage, .lab-result { position: absolute; inset: 0; }
-.signal-stage {
-  background-color: #1e192e;
-  background-image: linear-gradient(#ad8ced17 1px, transparent 1px), linear-gradient(90deg,#ad8ced17 1px,transparent 1px), radial-gradient(ellipse at 50% 45%, #36254a, #181424 72%);
-  background-size: 24px 24px,24px 24px,100% 100%;
-}
-.signal-figure { display: block; width: 100%; height: 100%; }
-.lab-coordinate, .lab-coordinate-icon, .lab-axis { position: absolute; color: #d7c8ed; }
-.lab-coordinate { top: 13px; left: 13px; }
-.lab-coordinate-icon { top: 12px; right: 12px; }
-.lab-axis { bottom: 13px; left: 13px; right: 13px; display: flex; gap: 8px; align-items: center; }
-.lab-axis i { flex: 1; border-top: 1px dashed #a189c26b; }
-.lab-controls { padding: 13px 14px 14px; }
-.lab-progress { min-height: 22px; display: flex; justify-content: space-between; gap: 8px; }
-.lab-progress button { color: var(--lime); text-decoration: underline; cursor: pointer; }
-.lab-input { display: flex; gap: 8px; align-items: stretch; }
-.lab-input label { position: relative; flex: 1; min-width: 0; }
-.lab-input select { appearance: none; color: #f5f0ff; width: 100%; padding: 9px 30px 9px 10px; height: 100%; border: 1px solid #514760; border-radius: 4px; background: #272236; font-size: 13px; text-overflow: ellipsis; }
-.lab-input label svg { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-.lab-run { display: inline-flex; align-items: center; gap: 6px; padding: 9px 11px; min-height: 40px; border-radius: 4px; font-size: 13px; font-weight: 750; background: var(--lime); color: #212719; cursor: pointer; }
-.lab-run:hover { background: #eaffbf; }
-.lab-run[aria-disabled="true"] { opacity: .55; cursor: default; }
-.lab-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 15px; border-top: 1px solid #373348; color: #d5c9e9; font-size: 12px; }
-.lab-caption:hover { color: var(--lime); }
-.swarm-agent { position: absolute; display: flex; align-items: flex-start; text-transform: uppercase; font: 700 10px var(--mono); opacity: .24; transition: opacity .2s; }
-.swarm-agent span { color: #1c1726; background: var(--agent-color); padding: 4px 6px; border-radius: 2px; margin-top: 12px; }
-.swarm-agent svg { color: var(--agent-color); }
-.swarm-agent[data-active="true"] { opacity: 1; animation: agent-arrive .65s cubic-bezier(.21,.89,.48,1) both; }
-.swarm-mint { --agent-color: var(--lime); top: 26%; left: 11%; --agent-x: -25px; --agent-y: -24px; }
-.swarm-lavender { --agent-color: #c6adff; top: 54%; left: 43%; --agent-x: 38px; --agent-y: -32px; }
-.swarm-peach { --agent-color: #ffc5a7; top: 36%; right: 12%; --agent-x: 36px; --agent-y: 26px; }
-@keyframes agent-arrive { from { transform: translate(var(--agent-x),var(--agent-y)); } to { transform: translate(0,0); } }
-.lab-result { padding: 13px clamp(11px, 2vw, 24px); }
-.lab-result-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
-.lab-result-top button { padding: 5px 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border: 1px solid transparent; border-radius: 3px; }
-.lab-result-top button[aria-pressed="true"] { border-color: #6b5a8a; color: #fff; background: #282035; }
-.lab-bars, .lab-code { margin-top: 16px; }
-.lab-bars > div { display: grid; grid-template-columns: 56px minmax(0,1fr) 30px; align-items: center; gap: 8px; margin-top: 8px; font: 500 11px var(--mono); }
-.lab-bars i { height: clamp(11px, 1.5vw, 24px); background: #bfa8ff; }
-.lab-bars div:nth-child(even) i { background: #8c76ca; }
-.lab-bars strong { text-align: right; color: var(--lime); }
-.lab-code pre { margin-top: 11px; padding: 12px; overflow: auto; color: var(--lime); background: #252033; font: 500 12px/1.55 var(--mono); }
-
 .field-section { padding-block: clamp(60px, 8vw, 115px); }
 .section-heading { margin-bottom: clamp(24px, 4vw, 51px); }
 .section-heading h2, .field-footer h2 { font-size: clamp(47px, 7vw, 101px); font-weight: 750; letter-spacing: -.09em; line-height: .98; margin-top: 9px; }
@@ -189,18 +139,8 @@ body { background: var(--paper); color: var(--ink); font-family: Arial, Helvetic
   .back-link { margin-left: 0; }
 }
 @media (max-width: 390px) {
-  .lab-top { padding-inline: 12px; }
-  .lab-input select { font-size: 12px; }
   .header-contact { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .swarm-agent { animation: none; transition: none; }
 }
-.signal-stage[data-running="true"] .signal-figure { opacity: .38; }
-.swarm-output { position: absolute; inset: auto 13px 37px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-.swarm-output div { padding: 7px; border: 1px dashed #7b6b94; background: #231a33; font: 500 10px/1.4 var(--mono); }
-.swarm-output span { color: #c5b7d7; }
-.swarm-output strong { color: var(--lime); display: block; visibility: hidden; }
-.swarm-output div[data-ready="true"] { border-style: solid; border-color: #a997c6; }
-.swarm-output div[data-ready="true"] strong { visibility: visible; }
