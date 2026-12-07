@@ -3,6 +3,7 @@ import "./globals.css";
 import "./portfolio.css";
 import "./game.css";
 import "./studio.css";
+import "./observatory.css";
 import Chatbot from "@/components/Chatbot";
 
 export const metadata: Metadata = {

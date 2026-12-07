@@ -16,6 +16,8 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import Scout from "./Scout";
+import Terrain from "./Terrain";
 import { GameChapterView } from "./GameChapterView";
 import { discoveryZones, type Point } from "./portfolioGameData";
 
@@ -29,6 +31,14 @@ type Direction = "up" | "down" | "left" | "right";
 type ZoneFeedback = {
   id: string;
   label: string;
+};
+
+const stationArt: Record<string, string> = {
+  origin:  "   .-*-.   \n  /:::::\\  \n [__o_o__] \n ==|___|== ",
+  career:  "    /|     \n   /#|__   \n  |##|::|  \n _|##|::|_ ",
+  research:"    _*_    \n  .(   ).  \n /___|___\\ \n | [] [] | ",
+  projects:"  _[::]_   \n | >_   |  \n |______|  \n ==/__/=== ",
+  systems: "    /\\     \n   <()>    \n  /_||_\\   \n ==[__]==  ",
 };
 
 const WORLD_WIDTH = 1280;
@@ -382,6 +392,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                   animate={{ x: camera.x, y: camera.y }}
                   transition={{ type: "spring", damping: 32, stiffness: 260, mass: 0.55 }}
                 >
+                  <Terrain />
                   <div className="game-grid-floor" />
                   <div className="game-path game-path-horizontal" />
                   <div className="game-path game-path-vertical" />
@@ -404,7 +415,8 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                       >
                         <div className="game-zone-beacon" />
                         <div className="game-zone-building">
-                          <span className="game-zone-symbol">{isDiscovered ? <Check size={19} /> : zone.symbol}</span>
+                          <pre className="station-art" aria-hidden="true">{stationArt[zone.id]}</pre>
+                          {isDiscovered && <Check className="station-check" size={13} aria-hidden />}
                           <span className="hud-label">{zone.mapLabel}</span>
                         </div>
                         {isActive && <span className="game-zone-prompt">Fragment collected</span>}
@@ -434,7 +446,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     aria-label="Player"
                   >
                     <span className="game-player-shadow" />
-                    <span className="game-player-body" aria-hidden="true">{facing === "left" ? "[< <]" : facing === "right" ? "[> >]" : "[o o]"}</span>
+                    <span className="game-player-body" aria-hidden="true"><Scout look={facing === "left" ? -1 : facing === "right" ? 1 : 0} wave={false} /></span>
                     <span className="game-player-sensor" />
                   </div>
                 </motion.div>
@@ -586,7 +598,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="game-log-empty">
                       <Map size={25} className="text-blue-300" />
                       <h3 className="mt-5 text-lg font-semibold text-white">Nothing in range</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-500">Move toward a pulsing blue location to recover a profile fragment.</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">Move toward a glowing station to recover a profile fragment.</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -1,45 +1,13 @@
 "use client";
 
+import Scout from "./Scout";
+import Terrain from "./Terrain";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, Gamepad2, MousePointer2, RotateCcw } from "lucide-react";
 
 const PortfolioGame = dynamic(() => import("./PortfolioGame"));
 const expressions = ["Hello, explorer.", "Ready when you are.", "Follow me into the lab."];
-
-function Scout({ look, wave }: { look: number; wave: boolean }) {
-  const eyes = wave ? "^  ^" : ["<  <", "o  o", ">  >"][look + 1];
-  const shell = [
-    "                  .::.                 ",
-    "                  :##:                 ",
-    "                   ||                  ",
-    "            _______||_______           ",
-    "         .-##################-.        ",
-    "       .'##++==============++##'.      ",
-    "      /##+'                  '+##\\     ",
-    "     |##|   .----------------. |##|    ",
-    "     |##|  /                  \\|##|    ",
-    "     |##| |                    |##|    ",
-    "     |##| |                    |##|    ",
-    "     |##|  \\__________________/|##|    ",
-    "      \\##+.                  .+##/     ",
-    "       '+###++============++###+'      ",
-    "         '-##################-'        ",
-    "             _/++======++\\_            ",
-    wave ? "     \\|/  .-'##|  B / B |##'-.         " : "        .-'####|  B / B |####'-.       ",
-    wave ? "      '---'  |##|--------|##|  ':.     " : "      .:'   |##|--------|##|   ':.     ",
-    "      '::'   |##+ .::::. +##|   '::'   ",
-    "              '+##########+'           ",
-    "               /##/    \\##\\            ",
-    "             _/##/      \\##\\_          ",
-    "            (____)      (____)         ",
-  ];
-  shell[9] = "     |##| |       " + eyes + "         |##|    ";
-  shell[10] = "     |##| |        " + (wave ? "\\__/" : " -- ") + "        |##|    ";
-  return <pre aria-hidden="true" className="scout-glyphs">{shell.map((line, index) => (
-    <span key={index} className={index === 9 || index === 10 ? "scout-face" : undefined}>{line}{"\n"}</span>
-  ))}</pre>;
-}
 
 function Builder({ name }: { name: string }) {
   return <span aria-hidden="true" className="builder"><MousePointer2 size={18} fill="currentColor" /><b>{name}</b></span>;
@@ -91,6 +59,7 @@ export default function StudioHero() {
       <figure className="scout-console">
         <div className="console-head"><span><i /> Scout</span><small>ASCII companion</small></div>
         <div className="scout-viewport build-target">
+          <Terrain />
           <Builder name="Draw" />
           <button type="button" className="scout-button" aria-label="Wave to Scout"
             onPointerMove={(event) => {
@@ -106,7 +75,7 @@ export default function StudioHero() {
         </div>
         <figcaption><span>Move to look · Tap to wave</span><button type="button" onClick={() => {
           if (building) setBuilding(false);
-          else { setRun((value) => value + 1); setBuilding(true); }
+          else { window.dispatchEvent(new Event("replay-portfolio-build")); setRun((value) => value + 1); setBuilding(true); }
         }}><RotateCcw size={13} aria-hidden />{building ? "Skip build" : "Replay build"}</button></figcaption>
       </figure>
     </div>
