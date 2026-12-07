@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
 import SwarmLayer from "@/components/SwarmLayer";
 import ProjectIndex from "@/components/ProjectIndex";
@@ -9,18 +10,9 @@ const linkedin = "https://www.linkedin.com/in/bhavin-baldota-103553234/";
 const email = "mailto:bhavinbaldota15@gmail.com";
 
 
-const timeline = [
-  ...experiences.map((job) => ({
-    title: job.role, subtitle: job.company, kind: "Experience", date: job.date,
-    start: job.start, current: job.id === "persistent", description: job.description,
-    highlights: job.metrics, skills: job.skills,
-  })),
-  ...education.map((school) => ({
-    title: school.degree, subtitle: school.institution, kind: "Education", date: school.date,
-    start: school.start, current: false, description: school.grade,
-    highlights: [], skills: school.skills,
-  })),
-].sort((a, b) => b.start.localeCompare(a.start));
+function OrganizationLogo({ id }: { id: string }) {
+  return <span className="organization-logo"><Image src={`/logos/${id}.png`} alt="" width={72} height={56} /></span>;
+}
 
 export default function Home() {
   return (
@@ -34,7 +26,8 @@ export default function Home() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#about">About</a>
-          <a href="#experience">Timeline</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
           <a href="#research">Research</a>
           <a href="#projects">Projects</a>
         </nav>
@@ -48,33 +41,52 @@ export default function Home() {
           <div className="section-heading"><SwarmLayer tool="Type" /><h2>About me<span>.</span></h2></div>
           <div className="about-copy">
             <SwarmLayer tool="Compose" />
-            <p>My published datasets document river potholes and coconut tree diseases. I’ve also worked with sound at DRDO, delivery images at Provilac, and enterprise databases at Persistent Systems.</p>
-            <p>Today I build conversational analytics tools. My work connects the question someone asks to the database schema, the SQL query, and the chart they use to understand the answer.</p>
+            <p>I’m an applied AI engineer at Persistent Systems. I build tools that let people ask a question in plain language and explore the data behind the answer.</p>
+            <p>Before working on conversational analytics, I used computer vision to check deliveries at Provilac and studied how to locate sounds at DRDO.</p>
           </div>
         </section>
 
         <section id="experience" className="field-section field-wrap">
-          <div className="section-heading"><SwarmLayer tool="Type" /><h2>Experience &amp; education<span>.</span></h2></div>
+          <div className="section-heading"><SwarmLayer tool="Type" /><h2>Experience<span>.</span></h2></div>
           <ol className="life-timeline">
-            {timeline.map((entry) => (
-              <li key={entry.title + entry.date}>
-                <details open={entry.current}>
+            {experiences.map((entry) => (
+              <li key={entry.id}>
+                <details open={entry.id === "persistent"}>
                   <summary>
                     <span className="timeline-date">{entry.date}</span>
-                    <span className="timeline-info"><small>{entry.kind}</small><strong>{entry.title}</strong><span>{entry.subtitle}</span></span>
+                    <span className="timeline-org"><OrganizationLogo id={entry.logoId} /><span className="timeline-info"><strong>{entry.role}</strong><span>{entry.company}</span></span></span>
                     <span className="timeline-expand" aria-hidden="true">+</span>
                     <SwarmLayer tool="Index" />
                   </summary>
                   <div className="timeline-detail">
                     <SwarmLayer tool="Type" />
                     <p>{entry.description}</p>
-                    {entry.highlights.length > 0 && <ul>{entry.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+                    {entry.metrics.length > 0 && <ul>{entry.metrics.map((item) => <li key={item}>{item}</li>)}</ul>}
                     <p className="timeline-skills">{entry.skills.join(" · ")}</p>
                   </div>
                 </details>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="education" className="field-section field-wrap education-section">
+          <div className="section-heading"><SwarmLayer tool="Type" /><h2>Education<span>.</span></h2></div>
+          <div className="school-list">
+            {education.map((school) => (
+              <article key={school.institution}>
+                <OrganizationLogo id={school.logoId} />
+                <div>
+                  <small className="timeline-date">{school.date}</small>
+                  <h3>{school.institution}</h3>
+                  <p>{school.degree}</p>
+                  <strong>{school.grade}</strong>
+                  <p className="timeline-skills">{school.skills.join(" · ")}</p>
+                </div>
+                <SwarmLayer tool="Index" />
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="research" className="research-band">

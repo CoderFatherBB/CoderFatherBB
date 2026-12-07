@@ -446,7 +446,7 @@ export default function PortfolioGame({ isOpen, onClose }: PortfolioGameProps) {
                     aria-label="Player"
                   >
                     <span className="game-player-shadow" />
-                    <span className="game-player-body" aria-hidden="true"><Scout look={facing === "left" ? -1 : facing === "right" ? 1 : 0} wave={false} /></span>
+                    <span className="game-player-body" aria-hidden="true"><Scout /></span>
                     <span className="game-player-sensor" />
                   </div>
                 </motion.div>

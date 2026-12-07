@@ -16,9 +16,7 @@ function Builder({ name }: { name: string }) {
 export default function StudioHero() {
   const [building, setBuilding] = useState(true);
   const [run, setRun] = useState(0);
-  const [look, setLook] = useState(0);
   const [greeting, setGreeting] = useState(0);
-  const [waving, setWaving] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [gameLoaded, setGameLoaded] = useState(false);
   const launch = useRef<HTMLButtonElement>(null);
@@ -31,11 +29,6 @@ export default function StudioHero() {
     window.addEventListener("keydown", skip);
     return () => { clearTimeout(timer); window.removeEventListener("keydown", skip); };
   }, [building, run]);
-  useEffect(() => {
-    if (!waving) return;
-    const timer = window.setTimeout(() => setWaving(false), 1200);
-    return () => clearTimeout(timer);
-  }, [waving]);
   const closeGame = useCallback(() => {
     setGameOpen(false);
     launch.current?.focus({ preventScroll: true });
@@ -57,23 +50,17 @@ export default function StudioHero() {
         </div>
       </div>
       <figure className="scout-console">
-        <div className="console-head"><span><i /> Scout</span><small>ASCII companion</small></div>
+        <div className="console-head"><span><i /> Bhavin</span><small>ASCII companion</small></div>
         <div className="scout-viewport build-target">
           <Terrain />
           <Builder name="Draw" />
-          <button type="button" className="scout-button" aria-label="Wave to Scout"
-            onPointerMove={(event) => {
-              const bounds = event.currentTarget.getBoundingClientRect();
-              const x = (event.clientX - bounds.left) / bounds.width;
-              setLook(x < .43 ? -1 : x > .57 ? 1 : 0);
-            }}
-            onPointerLeave={() => setLook(0)}
-            onClick={() => { setGreeting((value) => (value + 1) % expressions.length); setWaving(true); }}>
-            <Scout look={look} wave={waving} interactive />
+          <button type="button" className="scout-button" aria-label="Greet Bhavin’s ASCII companion"
+            onClick={() => setGreeting((value) => (value + 1) % expressions.length)}>
+            <Scout interactive />
           </button>
           <span className="scout-speech" aria-live="polite">{expressions[greeting]}</span>
         </div>
-        <figcaption><span>Brush the letters · Tap to wave</span><button type="button" onClick={() => {
+        <figcaption><span>Brush the letters · Tap to say hi</span><button type="button" onClick={() => {
           if (building) setBuilding(false);
           else { window.dispatchEvent(new Event("replay-portfolio-build")); setRun((value) => value + 1); setBuilding(true); }
         }}><RotateCcw size={13} aria-hidden />{building ? "Skip build" : "Replay build"}</button></figcaption>
