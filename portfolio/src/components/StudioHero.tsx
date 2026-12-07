@@ -53,7 +53,7 @@ export default function StudioHero() {
           <button ref={launch} className="field-primary" onClick={() => { setBuilding(false); setGameLoaded(true); setGameOpen(true); }}>
             <Gamepad2 size={18} aria-hidden /> Play my portfolio
           </button>
-          <a className="field-text-link" href="#work">Selected work <ArrowDown size={15} aria-hidden /></a>
+          <a className="field-text-link" href="#about">About me <ArrowDown size={15} aria-hidden /></a>
         </div>
       </div>
       <figure className="scout-console">
@@ -69,11 +69,11 @@ export default function StudioHero() {
             }}
             onPointerLeave={() => setLook(0)}
             onClick={() => { setGreeting((value) => (value + 1) % expressions.length); setWaving(true); }}>
-            <Scout look={look} wave={waving} />
+            <Scout look={look} wave={waving} interactive />
           </button>
           <span className="scout-speech" aria-live="polite">{expressions[greeting]}</span>
         </div>
-        <figcaption><span>Move to look · Tap to wave</span><button type="button" onClick={() => {
+        <figcaption><span>Brush the letters · Tap to wave</span><button type="button" onClick={() => {
           if (building) setBuilding(false);
           else { window.dispatchEvent(new Event("replay-portfolio-build")); setRun((value) => value + 1); setBuilding(true); }
         }}><RotateCcw size={13} aria-hidden />{building ? "Skip build" : "Replay build"}</button></figcaption>

@@ -8,6 +8,20 @@ const github = "https://github.com/CoderFatherBB";
 const linkedin = "https://www.linkedin.com/in/bhavin-baldota-103553234/";
 const email = "mailto:bhavinbaldota15@gmail.com";
 
+
+const timeline = [
+  ...experiences.map((job) => ({
+    title: job.role, subtitle: job.company, kind: "Experience", date: job.date,
+    start: job.start, current: job.id === "persistent", description: job.description,
+    highlights: job.metrics, skills: job.skills,
+  })),
+  ...education.map((school) => ({
+    title: school.degree, subtitle: school.institution, kind: "Education", date: school.date,
+    start: school.start, current: false, description: school.grade,
+    highlights: [], skills: school.skills,
+  })),
+].sort((a, b) => b.start.localeCompare(a.start));
+
 export default function Home() {
   return (
     <div className="field-site" id="top">
@@ -19,9 +33,10 @@ export default function Home() {
           <span>Bhavin Baldota</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#experience">Timeline</a>
           <a href="#research">Research</a>
-          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
         </nav>
         <a className="header-contact" href={email}>Get in touch <ArrowUpRight size={15} aria-hidden /></a>
       </header>
@@ -29,47 +44,43 @@ export default function Home() {
       <main id="main">
         <StudioHero />
 
-        <div className="field-index field-wrap" aria-label="Areas of work">
-              <SwarmLayer tool="Link" />
-          <span className="field-label">Areas of work</span>
-          <a href="#case-study">01 <span>Agentic systems</span></a>
-          <a href="#projects">02 <span>Applied ML</span></a>
-          <a href="#research">03 <span>Published research</span></a>
-        </div>
-
-        <section id="work" className="field-section field-wrap">
-          <div className="section-heading">
-              <SwarmLayer tool="Type" />
-            <p className="field-label">01 / Portfolio</p>
-            <h2>Selected work<span>.</span></h2>
+        <section id="about" className="field-wrap about-section">
+          <div className="section-heading"><SwarmLayer tool="Type" /><h2>About me<span>.</span></h2></div>
+          <div className="about-copy">
+            <SwarmLayer tool="Compose" />
+            <p>My published datasets document river potholes and coconut tree diseases. I’ve also worked with sound at DRDO, delivery images at Provilac, and enterprise databases at Persistent Systems.</p>
+            <p>Today I build conversational analytics tools. My work connects the question someone asks to the database schema, the SQL query, and the chart they use to understand the answer.</p>
           </div>
-          <article id="case-study" className="case-study">
-            <div className="case-copy">
-              <SwarmLayer tool="Type" />
-              <p className="field-label">Persistent Systems / Enterprise GenAI</p>
-              <h3>From a question<br />to a chart.</h3>
-              <p>How do you give business teams access to useful answers when the data they need lives in a database? I helped build a conversational analytics workflow that turns a plain-language question into SQL and visualizes the result.</p>
-              <a className="field-text-link" href="#experience">Read my experience <ArrowUpRight size={16} aria-hidden /></a>
-            </div>
-            <div className="case-architecture">
-              <SwarmLayer tool="Wire" />
-              <p className="field-label">Workflow / My contributions</p>
-              <dl>
-                <div><dt>01</dt><dd><strong>Ground the question</strong><span>Interpret the request and retrieve relevant schema context.</span></dd></div>
-                <div><dt>02</dt><dd><strong>Generate the query</strong><span>Use database-aware prompts to produce SQL through a FastAPI service.</span></dd></div>
-                <div><dt>03</dt><dd><strong>Explain the result</strong><span>Summarize returned data and generate charts with a Python visualization engine.</span></dd></div>
-              </dl>
-            </div>
-          </article>
+        </section>
 
-          <ProjectIndex />
+        <section id="experience" className="field-section field-wrap">
+          <div className="section-heading"><SwarmLayer tool="Type" /><h2>Experience &amp; education<span>.</span></h2></div>
+          <ol className="life-timeline">
+            {timeline.map((entry) => (
+              <li key={entry.title + entry.date}>
+                <details open={entry.current}>
+                  <summary>
+                    <span className="timeline-date">{entry.date}</span>
+                    <span className="timeline-info"><small>{entry.kind}</small><strong>{entry.title}</strong><span>{entry.subtitle}</span></span>
+                    <span className="timeline-expand" aria-hidden="true">+</span>
+                    <SwarmLayer tool="Index" />
+                  </summary>
+                  <div className="timeline-detail">
+                    <SwarmLayer tool="Type" />
+                    <p>{entry.description}</p>
+                    {entry.highlights.length > 0 && <ul>{entry.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+                    <p className="timeline-skills">{entry.skills.join(" · ")}</p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="research" className="research-band">
           <div className="field-section field-wrap">
             <div className="section-heading">
               <SwarmLayer tool="Type" />
-              <p className="field-label">02 / Publications</p>
               <h2>Research<span>.</span></h2>
             </div>
             {publications.map((publication, index) => (
@@ -90,35 +101,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="field-section field-wrap">
-          <div className="section-heading">
-              <SwarmLayer tool="Type" />
-            <p className="field-label">03 / Background</p>
-            <h2>Experience<span>.</span></h2>
-          </div>
-          <div className="career-list">
-            {experiences.map((experience, index) => (
-              <details key={experience.id} open={index === 0}>
-                <summary><SwarmLayer tool="Index" /><span>{experience.company}</span><span>{experience.role}</span><time>{experience.date}</time></summary>
-                <div className="career-detail">
-              <SwarmLayer tool="Type" />
-                  <p>{experience.description}</p>
-                  <ul>{experience.metrics.map((metric) => <li key={metric}>{metric}</li>)}</ul>
-                  <p className="field-label">{experience.skills.join(" / ")}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-          <details className="project-archive" id="education">
-            <summary>Education<SwarmLayer tool="Index" /></summary>
-            {education.map((entry) => (
-              <article key={entry.institution}><SwarmLayer tool="Type" />
-                <h3>{entry.institution}</h3>
-                <p>{entry.degree} · {entry.date} · {entry.grade}</p>
-              </article>
-            ))}
-          </details>
-        </section>
+        <div className="field-wrap field-section"><ProjectIndex /></div>
       </main>
 
       <footer className="field-footer" id="contact">

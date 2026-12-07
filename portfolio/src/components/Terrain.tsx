@@ -17,8 +17,8 @@ export default function Terrain() {
       canvas.height = h * scale;
       ctx.scale(scale, scale);
       const palette = getComputedStyle(canvas);
-      const gold = palette.getPropertyValue("--gold").trim();
-      const lilac = palette.getPropertyValue("--lilac").trim();
+      const ice = palette.getPropertyValue("--ice").trim();
+      const sky = palette.getPropertyValue("--sky").trim();
       const ridge = (t: number, z: number) => {
         const peak = .20 * Math.exp(-((t - .17 - z * .12) ** 2) / .014)
           + .26 * Math.exp(-((t - .82 + z * .10) ** 2) / .028);
@@ -33,12 +33,12 @@ export default function Terrain() {
           if (!col) ctx.moveTo(0, ridge(0,z));
           else ctx.lineTo(x*w,ridge(x,z));
         }
-        ctx.strokeStyle = row < 16 ? lilac : gold;
+        ctx.strokeStyle = row < 16 ? sky : ice;
         ctx.globalAlpha = .18 + .30 * (1-z);
         ctx.stroke();
       }
       ctx.globalAlpha = .75;
-      ctx.fillStyle = gold;
+      ctx.fillStyle = ice;
       for (let star = 1; star < 75; star++) {
         const x = (star * .618034) % 1, y = (star * .414214) % 1;
         ctx.fillRect(x*w,y*h*.52,star%7 ? 1 : 2,1);

@@ -5,6 +5,7 @@ type Experience = {
   domain: string;
   logoId: string;
   date: string;
+  start: string;
   type: string;
   description: string;
   skills: string[];
@@ -18,6 +19,7 @@ export const experiences: Experience[] = [
     company: "Persistent Systems",
     domain: "persistent.com",
     logoId: "persistent",
+    start: "2025-09",
     date: "Sep 2025 - Present",
     type: "Full-time | Hybrid",
     description: "Worked on enterprise-scale Generative AI and multi-agent AI systems focused on intelligent analytics, business automation, and conversational data access.",
@@ -36,6 +38,7 @@ export const experiences: Experience[] = [
     company: "MIT World Peace University",
     domain: "mitwpu.edu.in",
     logoId: "mitwpu",
+    start: "2025-04",
     date: "Apr 2025 - Dec 2025",
     type: "Freelance | Hybrid",
     description: "Worked on advanced AI/ML systems and real-world applied research projects focused on automation, intelligent analytics, and deep learning applications.",
@@ -53,6 +56,7 @@ export const experiences: Experience[] = [
     company: "Provilac Milk",
     domain: "provilac.com",
     logoId: "provilac",
+    start: "2024-11",
     date: "Nov 2024 - Aug 2025",
     type: "Full-time | On-site",
     description: "Worked on multiple AI and Machine Learning projects aimed at improving operational intelligence, delivery validation, and logistics optimization.",
@@ -70,6 +74,7 @@ export const experiences: Experience[] = [
     company: "DRDO, Ministry of Defence",
     domain: "drdo.gov.in",
     logoId: "drdo",
+    start: "2024-07",
     date: "Jul 2024 - Dec 2024",
     type: "Internship | Hybrid",
     description: "Worked on AI and Machine Learning-based audio intelligence systems focused on perception, localization, and signal understanding applications.",
@@ -87,6 +92,7 @@ export const experiences: Experience[] = [
     company: "Vishwakarma University - VU",
     domain: "vupune.ac.in",
     logoId: "vu",
+    start: "2023-07",
     date: "Jul 2023 - Jan 2024",
     type: "Internship | Hybrid",
     description: "Worked on AI and ML research initiatives focused on solving real-world problems using intelligent systems.",
@@ -160,6 +166,7 @@ export const education = [
   {
     institution: "Vishwakarma University - VU",
     degree: "Bachelor of Technology - BTech, Artificial Intelligence",
+    start: "2021-06",
     date: "Jun 2021 - Jun 2025",
     grade: "9.01 CGPA",
     domain: "vupune.ac.in",
@@ -169,6 +176,7 @@ export const education = [
   {
     institution: "Mahaveer Jr. College",
     degree: "High School, Science",
+    start: "2019-06",
     date: "Jun 2019 - May 2021",
     grade: "89.88%",
     domain: "mahaveercollege.org",
