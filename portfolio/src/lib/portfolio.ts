@@ -113,10 +113,10 @@ export const experiences: Experience[] = [
 
 export const projects = [
   {
-    name: "NLP Bank Complaints",
-    description: "Natural Language Processing model to categorize and analyze banking complaints efficiently.",
-    tech: ["NLP", "Machine Learning", "Data Science"],
-    repo: "https://github.com/CoderFatherBB/Natural_Language_Processing"
+    name: "Bank Complaint Routing",
+    description: "Routes synthetic banking complaints by topic with TF-IDF and Naive Bayes.",
+    tech: ["TF-IDF", "Naive Bayes", "scikit-learn"],
+    repo: "https://github.com/CoderFatherBB/Bank-Complaint-Routing-Demo"
   },
   {
     name: "Delivery Intelligence System",
@@ -137,10 +137,10 @@ export const projects = [
     repo: "https://github.com/CoderFatherBB/Deep_Reinforcement_Learning"
   },
   {
-    name: "Machine Learning Implementations",
-    description: "Extensive repository of practical Machine Learning models, algorithms, and data science implementations.",
-    tech: ["Scikit-learn", "Python", "Predictive Modeling"],
-    repo: "https://github.com/CoderFatherBB/Machine_Learning"
+    name: "Handwritten Digit Classification",
+    description: "Classifies handwritten digits with scikit-learn and compares results with a simple baseline using cross-validation.",
+    tech: ["scikit-learn", "Python", "Cross-validation"],
+    repo: "https://github.com/CoderFatherBB/Digits-Classification-Demo"
   },
   {
     name: "Crop Doctor",

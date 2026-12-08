@@ -183,7 +183,7 @@ export const discoveryZones: DiscoveryZone[] = [
     label: "Project Workshop",
     mapLabel: "PROJECTS",
     eyebrow: "Profile fragment 04 · Projects",
-    description: "Six featured repositories cover NLP, delivery intelligence, offline OCR, reinforcement learning, ML implementations, and crop diagnosis.",
+    description: "Six featured repositories cover NLP, delivery intelligence, offline OCR, reinforcement learning, digit classification, and crop diagnosis.",
     facts: [
       "6 featured project repositories",
       "NLP, OCR, logistics, computer vision, ML, and reinforcement learning",
@@ -203,9 +203,9 @@ export const discoveryZones: DiscoveryZone[] = [
         title: "Featured builds",
         entries: [
           {
-            title: "NLP Bank Complaints",
-            description: "Natural-language-processing model for categorizing and analyzing banking complaints.",
-            tags: ["NLP", "Machine learning", "Data science"],
+            title: "Bank Complaint Routing",
+            description: "Routes synthetic banking complaints by topic with TF-IDF and Naive Bayes.",
+            tags: ["TF-IDF", "Naive Bayes", "scikit-learn"],
           },
           {
             title: "Delivery Intelligence System",
@@ -223,9 +223,9 @@ export const discoveryZones: DiscoveryZone[] = [
             tags: ["Reinforcement learning", "PyTorch", "Python"],
           },
           {
-            title: "Machine Learning Implementations",
-            description: "Practical implementations of machine-learning models, algorithms, and predictive workflows.",
-            tags: ["Scikit-learn", "Python", "Predictive modeling"],
+            title: "Handwritten Digit Classification",
+            description: "Classifies handwritten digits with scikit-learn and compares results with a simple baseline using cross-validation.",
+            tags: ["scikit-learn", "Python", "Cross-validation"],
           },
           {
             title: "Crop Doctor",
