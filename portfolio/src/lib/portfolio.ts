@@ -113,42 +113,50 @@ export const experiences: Experience[] = [
 
 export const projects = [
   {
-    name: "Bank Complaint Routing",
-    description: "Routes synthetic banking complaints by topic with TF-IDF and Naive Bayes.",
-    tech: ["TF-IDF", "Naive Bayes", "scikit-learn"],
-    repo: "https://github.com/CoderFatherBB/Bank-Complaint-Routing-Demo"
-  },
-  {
-    name: "Delivery Intelligence System",
-    description: "AI-driven logistics routing system with proximity fraud prevention and Computer Vision delivery checks.",
-    tech: ["FastAPI", "OpenCV", "MongoDB"],
-    repo: "https://github.com/CoderFatherBB/Delivery-Intelligance-System"
-  },
-  {
+    id: "offline-ocr",
     name: "Offline OCR & Summary",
-    description: "Fully offline pipeline for handwritten text extraction and NLP-based summarization using Transformers.",
-    tech: ["PyTorch", "HuggingFace", "Flask"],
+    description: "A local Flask app that extracts text with Tesseract and summarizes it with FLAN-T5 after a one-time model download.",
+    tech: ["Tesseract", "FLAN-T5", "Flask"],
     repo: "https://github.com/CoderFatherBB/Offline_OCR_and_Summary_Generation"
   },
   {
+    id: "reinforcement-learning",
     name: "Deep Reinforcement Learning",
-    description: "Advanced implementations of Lunar Landing, Pole Balancing, and automated Mario game playing agents.",
-    tech: ["RL Algorithms", "PyTorch", "Python"],
+    description: "A runnable CartPole baseline with archived notebooks from reinforcement learning experiments.",
+    tech: ["CartPole", "Reinforcement learning", "Python"],
     repo: "https://github.com/CoderFatherBB/Deep_Reinforcement_Learning"
   },
   {
+    id: "delivery-intelligence",
+    name: "Delivery Intelligence System",
+    description: "A logistics case study on delivery routing and computer-vision-assisted verification.",
+    tech: ["Logistics", "Routing", "Computer vision"],
+    repo: null
+  },
+  {
+    id: "crop-doctor",
+    name: "Crop Doctor",
+    description: "A Flask app for previewing leaf photos, with an optional local Keras classifier for grape and sugarcane images.",
+    tech: ["Flask", "Keras", "Computer vision"],
+    repo: "https://github.com/CoderFatherBB/Crop-Doctor-Final-Year-Project-"
+  },
+  {
+    id: "digits",
     name: "Handwritten Digit Classification",
     description: "Classifies handwritten digits with scikit-learn and compares results with a simple baseline using cross-validation.",
     tech: ["scikit-learn", "Python", "Cross-validation"],
     repo: "https://github.com/CoderFatherBB/Digits-Classification-Demo"
   },
   {
-    name: "Crop Doctor",
-    description: "Deep learning agricultural assistant capable of diagnosing multi-crop diseases via CNNs on mobile edge.",
-    tech: ["TensorFlow", "Keras", "Deep Learning"],
-    repo: "https://github.com/CoderFatherBB/Crop-Doctor-Final-Year-Project-"
+    id: "complaint-routing",
+    name: "Bank Complaint Routing",
+    description: "Routes synthetic banking complaints by topic with TF-IDF and Naive Bayes.",
+    tech: ["TF-IDF", "Naive Bayes", "scikit-learn"],
+    repo: "https://github.com/CoderFatherBB/Bank-Complaint-Routing-Demo"
   }
-];
+] as const;
+
+export const privateProjectLabel = "Source private";
 
 export const publications = [
   {

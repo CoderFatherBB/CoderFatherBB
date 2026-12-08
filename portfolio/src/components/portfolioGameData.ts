@@ -1,3 +1,5 @@
+import { privateProjectLabel, projects } from "@/lib/portfolio";
+
 export type Point = {
   x: number;
   y: number;
@@ -183,56 +185,30 @@ export const discoveryZones: DiscoveryZone[] = [
     label: "Project Workshop",
     mapLabel: "PROJECTS",
     eyebrow: "Profile fragment 04 · Projects",
-    description: "Six featured repositories cover NLP, delivery intelligence, offline OCR, reinforcement learning, digit classification, and crop diagnosis.",
+    description: "Six featured projects cover offline OCR, reinforcement learning, delivery intelligence, crop image classification, handwritten digits, and NLP.",
     facts: [
-      "6 featured project repositories",
+      "5 open repositories and 1 case study",
       "NLP, OCR, logistics, computer vision, ML, and reinforcement learning",
-      "Projects built with Python, FastAPI, PyTorch, TensorFlow, and OpenCV",
+      "Projects built with Python, Flask, Tesseract, Keras, and scikit-learn",
     ],
     position: { x: 270, y: 565 },
     symbol: "06",
     chapterTitle: "Project workshop",
-    chapterIntro: "A precise inventory of the six featured builds represented by this fragment—without mixing in unrelated work.",
+    chapterIntro: "Explore five public projects and one delivery intelligence case study.",
     chapterStats: [
-      { value: "06", label: "Featured repositories" },
+      { value: "06", label: "Featured projects" },
       { value: "AI/ML", label: "Primary domain" },
-      { value: "GitHub", label: "Project archive" },
+      { value: "05", label: "Public repositories" },
     ],
     chapterSections: [
       {
         title: "Featured builds",
-        entries: [
-          {
-            title: "Bank Complaint Routing",
-            description: "Routes synthetic banking complaints by topic with TF-IDF and Naive Bayes.",
-            tags: ["TF-IDF", "Naive Bayes", "scikit-learn"],
-          },
-          {
-            title: "Delivery Intelligence System",
-            description: "AI-driven logistics routing with proximity-fraud prevention and computer-vision delivery checks.",
-            tags: ["FastAPI", "OpenCV", "MongoDB"],
-          },
-          {
-            title: "Offline OCR & Summary",
-            description: "A fully offline pipeline for handwritten-text extraction and Transformer-based summarization.",
-            tags: ["PyTorch", "Hugging Face", "Flask"],
-          },
-          {
-            title: "Deep Reinforcement Learning",
-            description: "Agents for Lunar Landing, pole balancing, and automated Mario gameplay.",
-            tags: ["Reinforcement learning", "PyTorch", "Python"],
-          },
-          {
-            title: "Handwritten Digit Classification",
-            description: "Classifies handwritten digits with scikit-learn and compares results with a simple baseline using cross-validation.",
-            tags: ["scikit-learn", "Python", "Cross-validation"],
-          },
-          {
-            title: "Crop Doctor",
-            description: "A mobile-edge deep-learning assistant for diagnosing diseases across multiple crops.",
-            tags: ["TensorFlow", "Keras", "Deep learning"],
-          },
-        ],
+        entries: projects.map((project) => ({
+          title: project.name,
+          description: project.description,
+          tags: [...project.tech],
+          meta: project.repo ? undefined : privateProjectLabel,
+        })),
       },
     ],
   },
