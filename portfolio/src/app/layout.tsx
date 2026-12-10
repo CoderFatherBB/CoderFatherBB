@@ -14,7 +14,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark"; } catch {}` }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark";
+          } catch {}
+          document.addEventListener("contextmenu", (event) => {
+            if (event.button === 2) event.preventDefault();
+          });
+        ` }} />
+      </head>
       <body>
         {children}
         <Chatbot />
